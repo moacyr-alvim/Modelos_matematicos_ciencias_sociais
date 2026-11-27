@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelos matemáticos em ciências sociais — mapa de conceitos</title>
+  <meta name="description" content="Introdução à modelagem matemática: regressão, crescimento, distribuições, redes e teoria dos jogos, com demos interativas e Python no navegador.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <script src="assets/site.js"></script>
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">Modelos matemáticos em ciências sociais</a>
+    <span class="spacer"></span>
+    <button id="tema" type="button">Tema escuro</button>
+  </header>
+
+  <div class="wide">
+    <section class="hero">
+      <h1>Modelos matemáticos em ciências sociais</h1>
+      <p>Um texto que não precisa ser lido em ordem. Escolha um nó do mapa, ou um percurso, e comece por aí.</p>
+      <p>Páginas com borda azul já existem. As tracejadas ainda vão ser escritas.</p>
+    </section>
+
+    <div class="chips" id="chips" role="group" aria-label="Percursos de leitura"></div>
+    <div class="mapwrap" id="mapa"></div>
+    <p class="mapinfo" id="info" aria-live="polite">Passe o mouse (ou use Tab) sobre um nó para ver do que ele trata. As setas vão do que ajuda a ler antes para o que vem depois.</p>
+    <div id="trail-list"></div>
+
+    <h2>Disponível agora</h2>
+    <ul class="pages">
+      <li><a href="paginas/regressao-linear.html"><b>Regressão linear: a melhor reta</b><span>Do palpite pela média à reta de mínimos quadrados, com SEQ, variância, R² e extrapolação. Duas demos, Python e exercícios.</span></a></li>
+    </ul>
+  </div>
+
+  <script src="assets/mapa.js"></script>
+  <script>
+    Mapa.mount({ map: "mapa", chips: "chips", info: "info", list: "trail-list" });
+  </script>
+</body>
+</html>

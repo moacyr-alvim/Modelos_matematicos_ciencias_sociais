@@ -1,0 +1,57 @@
+"""Roda todos os arquivos de py/ do jeito que o worker faz (mesmo PRELUDE do pyworker.js).
+
+Uso:  python3 tests/run_python_cells.py
+Verifica: cada arquivo executa sem erro, gera figuras PNG válidas e (nas soluções) os números esperados.
+"""
+import base64, contextlib, io, pathlib, re, sys
+
+import numpy as np
+
+root = pathlib.Path(__file__).resolve().parent.parent
+js = (root / "assets" / "pyworker.js").read_text(encoding="utf-8")
+prelude = re.search(r"const PRELUDE = `(.*?)`;", js, re.S).group(1)
+
+pre_ns = {}
+exec(prelude, pre_ns)                      # igual ao pyodide.runPython(PRELUDE)
+
+fails = 0
+def check(name, ok, info=""):
+    global fails
+    print(("ok   " if ok else "FALHA"), name, info)
+    fails += (not ok)
+
+def rodar(nome):
+    code = (root / "py" / nome).read_text(encoding="utf-8")
+    ns = {"__name__": "__main__"}          # espaço de nomes limpo a cada execução
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        exec(compile(code, "<exec>", "exec"), ns)
+    figs = pre_ns["_take_figs"]()
+    return buf.getvalue(), figs
+
+def numeros(saida, rotulo):
+    m = re.search(rotulo + r".*?max\|?u?\|? = ([-+0-9.eE]+)", saida)
+    return float(m.group(1)) if m else None
+
+for nome in sorted(p.name for p in (root / "py").glob("*.py")):
+    saida, figs = rodar(nome)
+    png_ok = bool(figs) and all(base64.b64decode(f)[:8] == b"\x89PNG\r\n\x1a\n" for f in figs)
+    check(f"{nome}: executa e gera figura PNG", png_ok, f"({len(figs)} fig)")
+    print("     " + saida.strip().replace("\n", "\n     "))
+
+# valores esperados da solução de regressão
+s, _ = rodar("regressao_solucao.py")
+g = lambda r: float(re.search(r, s).group(1))
+check("regressão: a* ≈ 0,470183", abs(g(r"a\* = ([-0-9.]+)") - 0.470183) < 1e-5)
+check("regressão: b* ≈ −870,70", abs(g(r"b\* = ([-0-9.]+)") + 870.7027) < 1e-3)
+check("regressão: SEQ ≈ 14,0813", abs(g(r"SEQ = ([0-9.]+)\s+R2") - 14.0813) < 1e-3)
+check("regressão: R² ≈ 0,986395", abs(g(r"R2 = ([0-9.]+)") - 0.986395) < 1e-5)
+check("regressão: previsão para 1965 ≈ 53,21", abs(g(r"previsao 1965: ([0-9.]+)") - 53.21) < 0.01)
+check("regressão: 82 anos em ≈ 2026,2", abs(g(r"82 anos em ([0-9.]+)") - 2026.2) < 0.05)
+
+# versão com lacunas deve rodar mesmo incompleta (e dar R² ruim: a falta aparece)
+s, _ = rodar("regressao_lacunas.py")
+check("regressao_lacunas roda com o código incompleto", True)
+
+print("\nfalhas:", fails)
+sys.exit(1 if fails else 0)
