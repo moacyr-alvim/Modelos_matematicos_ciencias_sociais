@@ -93,6 +93,30 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       check("reg-demo reta: a=0,82 e d=0 dá R² = 0,440", rd().includes("0,440"), rd().slice(0, 160));
     }
   }
+  /* ---- Planilha embutida ---- */
+  {
+    const env = makeEnv(["plan"], []);
+    run(env, "sheet-core.js"); env.sandbox.window.SheetCore = vm.runInContext("SheetCore", env.sandbox);
+    const cfg = { colunas: 3, linhas: 3, dados: { A1: 2, A2: 3, A3: 4 }, solucao: { B1: "=SOMA(A1:A3)" }, alvos: { B1: 9 }, lacunas: ["B1"] };
+    let err = null;
+    try { run(env, "sheet-ui.js"); vm.runInContext(`window.SheetUI.montar("plan", ${JSON.stringify(cfg)})`, env.sandbox); } catch (e) { err = e; }
+    check("planilha: monta sem erro", !err, err && err.stack.split("\n")[0]);
+    const celulas = env.byId["plan"].find((e) => e.tagName === "input");
+    check("planilha: 9 células de entrada", celulas.length === 9, String(celulas.length));
+    check("planilha: mostra o dado inicial", celulas[0].value === "2");
+    const botao = (r) => env.byId["plan"].find((e) => e.tagName === "button" && e.textContent === r)[0];
+    const msg = () => env.byId["plan"].find((e) => e.className.startsWith("msg"))[0].textContent;
+    botao("Conferir").click();
+    check("planilha: conferir com a lacuna vazia acusa erro", msg().includes("0 de 1"), msg());
+    botao("Ver solução").click();
+    check("planilha: ver solução calcula a soma (9)", celulas[1].value === "9", celulas[1].value);
+    botao("Conferir").click();
+    check("planilha: conferir depois da solução dá tudo certo", msg().startsWith("Tudo certo"), msg());
+    celulas[0].fire("focus"); celulas[0].value = "10"; celulas[0].fire("blur");
+    check("planilha: editar um dado recalcula (17)", celulas[1].value === "17", celulas[1].value);
+    botao("Restaurar").click();
+    check("planilha: restaurar volta ao início", celulas[0].value === "2" && celulas[1].value === "");
+  }
   /* ---- mapa ---- */
   {
     const env = makeEnv(["mapa", "chips", "info", "trail-list"], []);

@@ -23,7 +23,7 @@
       <header>
         <h1>Regressão linear: a melhor reta</h1>
         <p class="lede">Como estimar uma grandeza a partir de outra? Começamos pelo palpite mais simples, a média, descobrimos que ele é o melhor possível no sentido dos mínimos quadrados, e subimos um degrau: a reta.</p>
-        <p class="meta">Ajuda ler antes: nada além de somatórios e da parábola do ensino médio. Leva a: <em>Correlação não é causalidade</em>, <em>Malthus e o modelo exponencial</em> e <em>Lei de potência</em>, todas em breve. Leitura de uns 30 minutos.</p>
+        <p class="meta">Ajuda ler antes: nada além de somatórios e da parábola do ensino médio. Leva a: <em>Correlação não é causalidade</em>, <em>Malthus e o modelo exponencial</em> e <em>Lei de potência</em>, todas em breve. Leitura de uns 40 minutos.</p>
       </header>
 
 
@@ -161,28 +161,39 @@
         <p>O $R^2$ mede o ajuste <em>dentro</em> da faixa observada. Fora dela, o modelo está apostando que a tendência continua exatamente igual, e nada nos dados garante isso. Uma reta cresce para sempre, mas ninguém espera que a expectativa de vida cresça para sempre ao mesmo ritmo. Estimar fora da faixa dos dados é possível, mas deve ser feito com muita cautela. O exercício 4 convida você a conferir o que a reta previu com o que o IBGE mediu depois.</p>
       </aside>
 
+      <h2 id="planilha" data-toc="Na planilha">Faça na planilha</h2>
+      <p>Tudo que fizemos cabe numa planilha, e é assim que muita gente faz na prática. A planilha abaixo é editável: clique numa célula para ver ou mudar a fórmula (fórmulas começam com <code>=</code>, argumentos separados por <code>;</code>, como no Excel em português). Mude um dado e tudo se recalcula.</p>
+      <p>As células destacadas estão <b>vazias de propósito</b>. A ordem sugerida: (1) $a^*$ e $b^*$ em <code>H1</code> e <code>H2</code>, com <code>INCLINAÇÃO</code> e <code>INTERCEPÇÃO</code>; (2) a coluna <code>C</code> (estimativa $a\,x+b$, travando as referências de $a$ e $b$ com um cifrão antes da letra e outro antes do número, ou apertando F4; use <em>Ver solução</em> se quiser ver como fica), a coluna <code>D</code> (erro) e a coluna <code>E</code> (erro ao quadrado); (3) a SEQ em <code>H3</code>; (4) a SEQ do modelo da média em <code>H4</code>, que é $n$ vezes a variância (<code>CONT.NÚM</code> e <code>VAR.P</code>); (5) o $R^2$ em <code>H5</code> e a previsão para 1965 em <code>H6</code>. O botão <em>Conferir</em> compara com os valores corretos; <em>Ver solução</em> preenche tudo.</p>
+
+      <div id="plan-reg"></div>
+
+      <p>Duas coisas para testar depois de preencher. Primeiro, troque os valores de <code>H1</code> e <code>H2</code> por números seus e veja a SEQ subir: é a parábola da demo, agora com as suas mãos. Segundo, confira que <code>=RQUAD(B2:B10;A2:A10)</code> dá o mesmo $R^2$ que a sua conta por (SEQM − SEQ)/SEQM.</p>
+
       <details>
-        <summary>No Excel</summary>
+        <summary>No Excel, com Solver</summary>
         <div class="body">
-          <p>As mesmas contas, na planilha (com os $y$ na coluna <code>E</code> e os $x$ na coluna <code>B</code>, por exemplo):</p>
+          <p>Se preferir o Excel (ou o LibreOffice), <a href="../planilhas/regressao-linear.xlsx" download>baixe a planilha pronta (.xlsx)</a>, com os mesmos dados e as fórmulas já escritas nas células de resultado. Para o Excel, os nomes das funções são:</p>
           <ul>
-            <li>SEQ: uma coluna com <code>=(F2-E2)^2</code> (estimativa menos observado, ao quadrado) e a soma com <code>=SOMA(G2:G39)</code>.</li>
-            <li>Coeficientes da reta: <code>=INCLINAÇÃO(E2:E39;B2:B39)</code> e <code>=INTERCEPÇÃO(E2:E39;B2:B39)</code>.</li>
-            <li>$R^2$: <code>=RQUAD(E2:E39;B2:B39)</code>.</li>
-            <li>Previsão para um $x$ qualquer: <code>=PREVISÃO.LINEAR(x;E2:E39;B2:B39)</code>.</li>
-            <li>Sem fórmula nenhuma: o gráfico de dispersão com <em>Adicionar Linha de Tendência</em> (linear), marcando <em>Exibir Equação</em> e <em>Exibir o valor de R-quadrado</em>.</li>
-            <li>O <b>Solver</b> minimiza a célula da SEQ variando as células de $a$ e $b$, o mesmo que fazemos com a busca em grade da célula de Python abaixo, só que de forma bem mais esperta.</li>
+            <li>Coeficientes da reta: <code>=INCLINAÇÃO(y;x)</code> e <code>=INTERCEPÇÃO(y;x)</code>.</li>
+            <li>$R^2$: <code>=RQUAD(y;x)</code>. Previsão para um $x$ qualquer: <code>=PREVISÃO.LINEAR(x;y;x_conhecidos)</code>.</li>
+            <li>Sem fórmula nenhuma: gráfico de dispersão, <em>Adicionar Linha de Tendência</em> (linear), marcando <em>Exibir Equação</em> e <em>Exibir o valor de R-quadrado</em>.</li>
+            <li><b>Solver</b> (aba <em>Dados</em>, depois de ativar o suplemento): minimize a célula da SEQ, variando as células de $a$ e $b$. Na planilha baixada, <code>H1</code> e <code>H2</code> são números (palpites ruins, de propósito) e a SEQ está em <code>H3</code>, pronta para o Solver. As fórmulas exatas estão em <code>J1</code> e <code>J2</code>, para você comparar o que o Solver achou. É o equivalente da busca em grade da célula de Python, só que bem mais esperta.</li>
           </ul>
         </div>
       </details>
 
-      <h2 id="python" data-toc="Rode você mesmo">Rode você mesmo</h2>
-      <p>O programa calcula a SEQ do modelo da média em três palpites, a reta de mínimos quadrados pelas fórmulas do texto, as duas previsões e, por fim, um <em>Solver caseiro</em>: uma busca em grade que testa milhares de pares $(a,b)$ e fica com o de menor SEQ. A segunda figura mostra o mapa de contornos da SEQ, onde o vale comprido aparece.</p>
-      <p>Esta é a versão com <b>lacunas</b>. Deixei palpites errados no lugar de propósito: rode antes de corrigir, para ver o estrago. Depois preencha as lacunas (<code>complete</code>) e compare. Se travar, abra <em>Ver solução</em>.</p>
-      <div class="pycell" data-title="Mínimos quadrados: do vértice ao Solver caseiro"
-           data-starter="../py/regressao_lacunas.py"
-           data-solution="../py/regressao_solucao.py"></div>
-      <p>Repare no resultado da busca em grade: o par $(a,b)$ que ela acha pode diferir bastante de $(a^*,b^*)$ e, ainda assim, ter uma SEQ quase igual. É o vale comprido da demo. Por isso, quando existe fórmula fechada, ela é preferível à busca, e quando não existe (modelos mais complicados, como o logístico, mais adiante no livro) a busca precisa ser mais esperta que uma grade.</p>
+      <h2 id="python" data-toc="Em Python (opcional)">Em Python (opcional)</h2>
+      <p>A planilha é a ferramenta natural para uma reta. O Python entra quando queremos algo que a planilha faz mal, como varrer milhares de pares $(a,b)$. O programa abaixo calcula a SEQ do modelo da média em três palpites, a reta de mínimos quadrados pelas fórmulas do texto, as duas previsões e, por fim, um <em>Solver caseiro</em>: uma busca em grade que testa muitos pares e fica com o de menor SEQ. A segunda figura mostra o mapa de contornos da SEQ, onde o vale comprido aparece.</p>
+      <details>
+        <summary>Abrir a célula de Python</summary>
+        <div class="body">
+          <p>Esta é a versão com <b>lacunas</b>. Deixei palpites errados no lugar de propósito: rode antes de corrigir, para ver o estrago. Depois preencha as lacunas (<code>complete</code>) e compare. Se travar, abra <em>Ver solução</em>.</p>
+          <div class="pycell" data-title="Mínimos quadrados: do vértice ao Solver caseiro"
+               data-starter="../py/regressao_lacunas.py"
+               data-solution="../py/regressao_solucao.py"></div>
+          <p>Repare no resultado da busca em grade: o par $(a,b)$ que ela acha pode diferir bastante de $(a^*,b^*)$ e, ainda assim, ter uma SEQ quase igual. É o vale comprido da demo. Por isso, quando existe fórmula fechada, ela é preferível à busca, e quando não existe (modelos mais complicados, como o logístico, mais adiante no livro) a busca precisa ser mais esperta que uma grade.</p>
+        </div>
+      </details>
 
       <h2 id="exercicios">Exercícios</h2>
 
@@ -262,6 +273,11 @@
   <script>
     RegDemo.montar("rm", "media");
     RegDemo.montar("rr", "reta");
+  </script>
+  <script src="../assets/sheet-core.js"></script>
+  <script src="../assets/sheet-ui.js"></script>
+  <script>
+    SheetUI.montar("plan-reg", {"titulo": "Mínimos quadrados na planilha", "colunas": 8, "linhas": 11, "dados": {"A1": "ano", "B1": "anos de vida", "C1": "estimativa", "D1": "erro", "E1": "erro ao quad.", "G1": "a*", "G2": "b*", "G3": "SEQ", "G4": "SEQ da média", "G5": "R²", "G6": "prev. 1965", "A2": 1940, "B2": 41.53, "A3": 1950, "B3": 45.51, "A4": 1960, "B4": 51.64, "A5": 1970, "B5": 53.46, "A6": 1980, "B6": 62.8, "A7": 1991, "B7": 65.78, "A8": 1996, "B8": 66.9, "A9": 2000, "B9": 70.4, "A10": 2010, "B10": 73.5}, "solucao": {"C2": "=$H$1*A2+$H$2", "D2": "=B2-C2", "E2": "=D2^2", "C3": "=$H$1*A3+$H$2", "D3": "=B3-C3", "E3": "=D3^2", "C4": "=$H$1*A4+$H$2", "D4": "=B4-C4", "E4": "=D4^2", "C5": "=$H$1*A5+$H$2", "D5": "=B5-C5", "E5": "=D5^2", "C6": "=$H$1*A6+$H$2", "D6": "=B6-C6", "E6": "=D6^2", "C7": "=$H$1*A7+$H$2", "D7": "=B7-C7", "E7": "=D7^2", "C8": "=$H$1*A8+$H$2", "D8": "=B8-C8", "E8": "=D8^2", "C9": "=$H$1*A9+$H$2", "D9": "=B9-C9", "E9": "=D9^2", "C10": "=$H$1*A10+$H$2", "D10": "=B10-C10", "E10": "=D10^2", "H1": "=INCLINAÇÃO(B2:B10;A2:A10)", "H2": "=INTERCEPÇÃO(B2:B10;A2:A10)", "H3": "=SOMA(E2:E10)", "H4": "=CONT.NÚM(B2:B10)*VAR.P(B2:B10)", "H5": "=(H4-H3)/H4", "H6": "=H1*1965+H2"}, "lacunas": ["C2", "D2", "E2", "C3", "D3", "E3", "C4", "D4", "E4", "C5", "D5", "E5", "C6", "D6", "E6", "C7", "D7", "E7", "C8", "D8", "E8", "C9", "D9", "E9", "C10", "D10", "E10", "H1", "H2", "H3", "H4", "H5", "H6"], "rotulos": ["A1", "B1", "C1", "D1", "E1", "G1", "G2", "G3", "G4", "G5", "G6"], "alvos": {"H1": 0.47018285054373976, "H2": -870.7026879029929, "H3": 14.081334481763513, "H4": 1035.0405555555558, "H5": 0.9863953789963279, "H6": 53.20661341545576}});
   </script>
   <script src="../assets/pyrunner.js"></script>
 </body>
