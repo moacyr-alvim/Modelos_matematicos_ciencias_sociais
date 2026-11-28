@@ -70,6 +70,7 @@ for p in pages:
 # ids exigidos pelos scripts
 need = {
     "paginas/regressao-linear.html": ["demo-rm", "rm-m", "rm-mv", "rm-otimo", "rm-dados", "rm-seq", "rm-readout", "demo-rr", "rr-a", "rr-av", "rr-d", "rr-dv", "rr-b", "rr-otimo", "rr-media", "rr-dados", "rr-seq", "rr-readout", "plan-reg", "tema", "toc"],
+    "paginas/malthus.html": ["demo-ml", "ml-r", "ml-rv", "ml-k", "ml-kv", "ml-p0", "ml-p0v", "ml-a0", "ml-a0v", "ml-log", "ml-volta", "ml-dados", "ml-pc", "ml-readout", "plan-mal", "tema", "toc"],
     "index.html": ["mapa", "chips", "info", "trail-list", "tema"],
 }
 for f in sorted(root.rglob("*.html")):

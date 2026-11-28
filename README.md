@@ -49,4 +49,4 @@ Settings → Pages → Source: **GitHub Actions**. Cada push em `main` roda os t
 
 ## Estado
 
-Página pronta: **Regressão linear**. As demais caixas do mapa (tracejadas) ainda serão escritas.
+Páginas prontas: **Regressão linear** e **Malthus e o modelo exponencial**. As demais caixas do mapa (tracejadas) ainda serão escritas.

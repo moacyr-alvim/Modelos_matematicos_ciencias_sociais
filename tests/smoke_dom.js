@@ -117,6 +117,25 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     botao("Restaurar").click();
     check("planilha: restaurar volta ao início", celulas[0].value === "2" && celulas[1].value === "");
   }
+  /* ---- Malthus ---- */
+  {
+    const ids = ["demo-ml", "ml-dados", "ml-pc", "ml-readout", "ml-r", "ml-rv", "ml-k", "ml-kv", "ml-p0", "ml-p0v", "ml-a0", "ml-a0v", "ml-log", "ml-volta"];
+    const env = makeEnv(ids, []);
+    const ini = { "ml-r": "3", "ml-k": "100", "ml-p0": "1000", "ml-a0": "2000" }; for (const k in ini) env.byId[k].value = ini[k];
+    run(env, "malthus-core.js"); env.sandbox.window.MalthusCore = vm.runInContext("MalthusCore", env.sandbox);
+    let err = null;
+    try { run(env, "malthus-demo.js"); vm.runInContext('window.MalthusDemo.montar("ml")', env.sandbox); await wait(30); } catch (e) { err = e; }
+    check("malthus-demo: monta e desenha sem erro", !err, err && err.stack.split("\n")[0]);
+    const rd = () => env.byId["ml-readout"].innerHTML.replace(/<[^>]+>/g, "");
+    check("malthus-demo: nos valores do texto a falta de comida é em 2097", rd().includes("2097"), rd().slice(0, 160));
+    check("malthus-demo: tempo de dobra 23,4 anos", rd().includes("23,4"), rd());
+    env.byId["ml-r"].value = "0"; env.byId["ml-r"].fire("input"); await wait(20);
+    check("malthus-demo: r = 0 não tem falta de comida", rd().includes("não até"), rd().slice(0, 160));
+    env.byId["ml-log"].checked = true; env.byId["ml-log"].fire("change"); await wait(20);
+    check("malthus-demo: escala logarítmica desenha sem erro", rd().length > 10);
+    env.byId["ml-volta"].click(); await wait(20);
+    check("malthus-demo: botão volta aos valores do texto", rd().includes("2097"), rd().slice(0, 100));
+  }
   /* ---- mapa ---- */
   {
     const env = makeEnv(["mapa", "chips", "info", "trail-list"], []);

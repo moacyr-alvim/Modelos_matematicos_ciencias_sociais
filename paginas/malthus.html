@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Malthus e o modelo exponencial — Modelos matemáticos em ciências sociais</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <script src="../assets/site.js"></script>
+  <script defer src="../vendor/katex/katex.min.js"></script>
+  <script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../index.html">← Mapa de conceitos</a>
+    <span class="spacer"></span>
+    <button id="tema" type="button">Tema escuro</button>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" id="toc" aria-label="Nesta página"></nav>
+    <main>
+      <header>
+        <h1>Malthus e o modelo exponencial</h1>
+        <p class="lede">População que cresce por multiplicação, comida que cresce por soma: uma frase de 1798 vira um modelo, e o modelo responde em que ano a comida deixa de bastar e o que custa adiar esse ano.</p>
+        <p class="meta">Ajuda ler antes: <a href="regressao-linear.html">Regressão linear</a>, só pelo hábito de ajustar modelos. Leva a: <em>Regressão exponencial</em> e <em>Modelo logístico</em>, em breve. Leitura de uns 40 minutos.</p>
+      </header>
+
+
+      <h2 id="pergunta" data-toc="A pergunta de Malthus">A pergunta de Malthus</h2>
+      <p>Em 1798, Thomas Malthus publicou o <em>Ensaio sobre o princípio da população</em>, com um diagnóstico pouco animador. A população de um país, de uma região ou do mundo cresce em <b>progressão geométrica</b>, enquanto a produção de alimentos cresce em <b>progressão aritmética</b>. Se essa tendência continuasse, haveria um momento em que não existiria comida para todos, e o resultado seriam fome, guerra e doenças, a menos que medidas drásticas de controle da natalidade fossem adotadas.</p>
+      <p>Nesta página transformamos essa frase em um modelo matemático e perguntamos o que ele diz: <em>em que ano a comida deixa de bastar?</em> Adiar esse ano exige mais esforço reduzindo a natalidade ou aumentando a produção de alimentos? A resposta vai aparecer em números, e é típica da modelagem: conclusões precisas, válidas <em>sob as simplificações</em> que fizemos.</p>
+
+      <h2 id="crescimento" data-toc="Crescimento proporcional">População: crescimento proporcional</h2>
+      <p>Chame de $P_t$ o número de indivíduos no ano $t$. No ano seguinte,</p>
+      $$P_{t+1}=P_t+N_t-O_t,$$
+      <p>em que $N_t$ são os nascimentos e $O_t$ os óbitos do ano $t$. A hipótese de Malthus é que as duas quantidades são <b>proporcionais à população</b>. Por exemplo, se $N_t=0{,}02\,P_t$ e $O_t=0{,}01\,P_t$, então a cada ano nascem 20 bebês e morrem 10 em cada grupo de mil pessoas, e</p>
+      $$P_{t+1}=P_t+0{,}02P_t-0{,}01P_t=(1+0{,}01)\,P_t.$$
+      <p>Em geral, com $r$ igual à taxa de natalidade menos a de mortalidade (a <b>taxa anual de crescimento relativo</b>):</p>
+      $$P_{t+1}=(1+r)\,P_t.$$
+      <p>Essa é uma <b>equação de recorrência</b>: ela diz como passar de um ano para o seguinte. É a recorrência de uma progressão geométrica de razão $1+r$. Se conhecemos a população inicial $P_0$, aplicamos a regra repetidamente:</p>
+      $$P_1=(1+r)P_0,\quad P_2=(1+r)P_1=(1+r)^2P_0,\quad\dots\quad P_t=(1+r)^t\,P_0.$$
+
+      <aside class="box">
+        <p class="tag">Se liga!</p>
+        <p>Há duas maneiras de descrever o mesmo modelo. A <b>recorrência</b> $P_{t+1}=(1+r)P_t$ diz como ir de um ano ao próximo. A <b>fórmula explícita</b> $P_t=P_0(1+r)^t$ dá a população de qualquer ano direto, sem passar pelos anteriores. A recorrência é o que se programa numa planilha (cada linha depende da anterior), e a fórmula explícita é o que se analisa com papel e lápis. Na prática, usamos as duas.</p>
+      </aside>
+
+      <h2 id="alimentos" data-toc="Alimentos: progressão aritmética">Alimentos: crescimento por incremento fixo</h2>
+      <p>Malthus supunha que os recursos de subsistência (água, comida, energia) crescem por <em>soma</em>, não por multiplicação. Se $A_t$ é a produção de alimentos no ano $t$, medida em unidades de comida suficientes para sustentar um indivíduo, então</p>
+      $$A_{t+1}=A_t+k\qquad\Longleftrightarrow\qquad A_t=A_0+k\,t,$$
+      <p>em que $k$ é o aumento anual <em>absoluto</em> (já $r$ é um aumento <em>relativo</em>). É uma progressão aritmética de razão $k$.</p>
+      <p>O ano em que a comida deixa de bastar é o primeiro $t$ com $P_t&gt;A_t$, isto é, com alimento por pessoa $A_t/P_t$ menor que $1$.</p>
+
+      <h2 id="simplificacoes" data-toc="Simplificações">O que o modelo simplifica</h2>
+      <p>Todo modelo é uma simplificação da realidade. A graça é saber <em>quais</em>. Neste, as principais são:</p>
+      <ol>
+        <li>a taxa relativa de crescimento da população, $r$, é constante;</li>
+        <li>a taxa absoluta de crescimento dos alimentos, $k$, é constante;</li>
+        <li>as sobras de produção não são estocadas para o período seguinte;</li>
+        <li>a falta de alimento não diminui a população.</li>
+      </ol>
+      <p>Para ilustrar o argumento de Malthus, os valores exatos pouco importam: as conclusões qualitativas são as mesmas. Usaremos os valores do texto: $r=3\%$ ao ano, $k=100$, $P_0=1000$ indivíduos e $A_0=2000$ (comida para o dobro da população inicial), de 2020 a 2120.</p>
+
+      <h2 id="demo" data-toc="Brinque com o modelo">Brinque com o modelo</h2>
+      <p>À esquerda, a população (geométrica) e os alimentos (aritmética). A faixa avermelhada começa no primeiro ano em que falta comida. À direita, o alimento por pessoa, $A_t/P_t$: quando cruza a linha tracejada de valor $1$, falta comida para alguém.</p>
+
+      <div class="demo" id="demo-ml">
+        <div class="controls">
+          <label>r (% ao ano) <input type="range" id="ml-r" min="0" max="6" step="0.1" value="3" aria-label="Taxa de crescimento da população, em porcentagem ao ano"> <output id="ml-rv">3,0%</output></label>
+          <label>k <input type="range" id="ml-k" min="0" max="300" step="5" value="100" aria-label="Aumento anual da produção de alimentos"> <output id="ml-kv">100</output></label>
+          <label>P₀ <input type="range" id="ml-p0" min="200" max="3000" step="50" value="1000" aria-label="População inicial"> <output id="ml-p0v">1000</output></label>
+          <label>A₀ <input type="range" id="ml-a0" min="500" max="6000" step="100" value="2000" aria-label="Produção inicial de alimentos"> <output id="ml-a0v">2000</output></label>
+          <label><input type="checkbox" id="ml-log"> escala logarítmica</label>
+          <button id="ml-volta" type="button">Valores do texto</button>
+        </div>
+        <div class="panels two">
+          <canvas id="ml-dados" role="img" aria-label="População e alimentos de 2020 a 2120"></canvas>
+          <canvas id="ml-pc" role="img" aria-label="Alimento por pessoa de 2020 a 2120"></canvas>
+        </div>
+        <div class="readout" id="ml-readout" aria-live="polite"></div>
+        <div class="legend">
+          <span><i style="border-color:var(--acento)"></i>população $P_t$ (geométrica)</span>
+          <span><i style="border-color:var(--ok)"></i>alimentos $A_t$ (aritmética)</span>
+          <span><i style="border-color:var(--alerta)"></i>falta de comida: $P_t&gt;A_t$</span>
+        </div>
+      </div>
+
+      <p>Para explorar: (1) nos valores do texto, a comida acaba em 2097, bem dentro do século. (2) Dobre $k$ para 200 e veja o problema só <em>adiado</em>, não resolvido: a geométrica sempre alcança. (3) Ponha $r=0$: a população fica constante e a falta de comida desaparece. (4) Escolha $r=1\%$ e $k=0$: mesmo sem nenhum aumento de alimentos, a comida demora para faltar, porque $A_0$ é o dobro de $P_0$. (5) Marque a <em>escala logarítmica</em>: a população, que era uma curva que dispara, vira uma <b>reta</b>, enquanto os alimentos viram uma curva que achata. Essa reta nos logaritmos é o truque que vai permitir ajustar modelos exponenciais por regressão linear, na próxima página.</p>
+
+      <aside class="box atencao">
+        <p class="tag">Por que a geométrica sempre vence</p>
+        <p>Com qualquer $r&gt;0$, por menor que seja, a progressão geométrica acaba ultrapassando qualquer progressão aritmética, por maior que seja $k$. O que muda é o <em>quando</em>. Esse é o conteúdo matemático do argumento de Malthus, e o exercício 1 pede a demonstração.</p>
+      </aside>
+
+      <h2 id="dobra" data-toc="Tempo de dobra">Em quanto tempo a população dobra?</h2>
+      <p>Uma pergunta natural sobre a progressão geométrica: quanto tempo leva para a população dobrar? Queremos $t$ tal que $P_t=2P_0$, ou seja, $P_0(1+r)^t=2P_0$. O $P_0$ some, e o tempo de dobra não depende da população inicial. Aplicando logaritmo,</p>
+      $$(1+r)^t=2\quad\Longrightarrow\quad t_{\text{dobra}}=\frac{\ln 2}{\ln(1+r)}.$$
+      <p>Com $r=3\%$, $t_{\text{dobra}}=\ln2/\ln1{,}03\approx23{,}4$ anos. A leitura da demo mostra esse valor para o $r$ escolhido. Repare que ele <em>só</em> depende de $r$: uma população que dobra em 23 anos quadruplica em 47 e fica oito vezes maior em 70, qualquer que seja o tamanho em que ela começou.</p>
+
+      <h2 id="planilha" data-toc="Na planilha">Faça na planilha</h2>
+      <p>A recorrência é exatamente o que uma planilha faz bem: cada linha usa a anterior. Monte o modelo abaixo (101 linhas, de 2020 a 2120). A área da direita, com os parâmetros $r$, $k$, $P_0$ e $A_0$, já está pronta: <em>separar os parâmetros do cálculo</em> é o hábito que torna um modelo fácil de reusar, porque mudar uma premissa é mudar uma célula.</p>
+      <p>As células destacadas estão vazias. Faça na primeira linha: <code>B2</code> e <code>C2</code> recebem os valores iniciais (<code>=H4</code> e <code>=H5</code>), e <code>D2</code> e <code>E2</code> o excesso de alimentos (alimentos menos população) e o alimento por pessoa. Na linha 3 vem o que importa, a recorrência: <code>B3</code> é a população da linha de cima mais a taxa vezes essa população (a referência à taxa precisa ficar <em>travada</em>, com um cifrão antes da letra e outro antes do número, ou F4 no Excel), e <code>C3</code> é o alimento da linha de cima mais <code>k</code>, também travado. Para repetir uma fórmula nas linhas de baixo, <b>clique na célula e use <em>Copiar fórmula para baixo</em></b> (ou Ctrl+D), o equivalente de arrastar a alça no Excel. Termine com <code>H8</code> (excesso final, a última linha de <code>D</code>) e <code>H9</code> (alimento por pessoa final, a última linha de <code>E</code>). <em>Conferir</em> compara com os valores corretos, e <em>Ver solução</em> preenche tudo.</p>
+
+      <div id="plan-mal"></div>
+
+      <p>Quando terminar, mude $r$ em <code>H2</code> e veja <code>H8</code> mudar: é a mesma demo, agora com as suas fórmulas. Para a planilha do Excel, com o gráfico de dispersão da população e dos alimentos já montado, <a href="../planilhas/malthus.xlsx" download>baixe o arquivo (.xlsx)</a>.</p>
+
+      <h2 id="meta" data-toc="Atingir meta">Adiar o problema: atingir meta</h2>
+      <p>Uma simulação interessante: <em>qual taxa de crescimento $r$ faria o problema ficar só para 2120?</em> E, alternativamente, <em>qual aumento anual $k$ de alimentos teria o mesmo efeito?</em> Depois, comparar o esforço pedido por cada caminho. Em termos de equação: queremos $P_{100}=A_{100}$, isto é,</p>
+      $$P_0(1+r)^{100}=A_0+100\,k.$$
+      <p>Como essa equação é simples, dá para resolver na mão (exercício 5). Mas em modelos mais complicados não haverá fórmula, e o que se faz é <em>procurar a solução numericamente</em>. No Excel, é a ferramenta <em>Atingir Meta</em> (aba <em>Dados</em>, <em>Teste de Hipóteses</em>): defina a célula <code>H8</code> como zero, alterando <code>H2</code> (ou <code>H3</code>). Embaixo, a mesma ideia em Python, com um método que vale a pena conhecer: a <b>bisseção</b>.</p>
+
+      <details>
+        <summary>Em Python: atingir meta por bisseção (opcional)</summary>
+        <div class="body">
+          <p>A bisseção funciona assim: se uma função contínua $f$ tem sinais diferentes em $a$ e em $b$, existe um zero entre eles. Olhe o ponto do meio: o zero está em uma das duas metades, a que tem sinais opostos nas pontas. Repita. A cada passo o intervalo é cortado ao meio, e em 60 passos já temos precisão de sobra.</p>
+          <p>Esta é a versão com <b>lacunas</b>: complete a população, os alimentos, o teste de falta de comida e a decisão da bisseção (os trechos com <code>complete</code>). Rode antes de completar para ver o resultado errado, e abra <em>Ver solução</em> se travar.</p>
+          <div class="pycell" data-title="Malthus e atingir meta por bisseção"
+               data-starter="../py/malthus_lacunas.py"
+               data-solution="../py/malthus_solucao.py"></div>
+        </div>
+      </details>
+
+      <p>O resultado é instrutivo. Para adiar o problema para 2120, ou a taxa de crescimento cai de $3\%$ para cerca de $2{,}52\%$ ao ano (uma redução de $16\%$), ou a produção de alimentos precisa crescer $172$ unidades por ano em vez de $100$ (um aumento de $72\%$). Em termos relativos, um pequeno ajuste na taxa de crescimento custa muito menos que um grande aumento na produção, pelo mesmo efeito. É por isso que o argumento de Malthus apontava para o controle da natalidade.</p>
+
+      <aside class="box atencao">
+        <p class="tag">O modelo erra? Depende da pergunta</p>
+        <p>Dentro das hipóteses, as contas são irrefutáveis: uma geométrica ultrapassa uma aritmética. Mas as hipóteses (1) a (4) são simplificações, e na realidade $r$ e $k$ <em>mudam com o tempo</em>: a produtividade da agricultura passou a crescer de formas que Malthus não previu, e as taxas de natalidade caíram em muitos países à medida que a renda subiu. Isso não torna o modelo inútil. Ele mostra o que aconteceria <em>se</em> as taxas fossem constantes, e deixa claro que a discussão real é sobre como $r$ e $k$ variam. É assim que modelos servem: não para prever o futuro, mas para organizar a discussão sobre o que importa.</p>
+      </aside>
+
+      <h2 id="exercicios">Exercícios</h2>
+
+      <aside class="box exercicio">
+        <p class="tag">1. A geométrica sempre vence</p>
+        <p>Mostre que, para quaisquer $r&gt;0$, $k$, $P_0&gt;0$ e $A_0$, existe um $t$ a partir do qual $P_0(1+r)^t&gt;A_0+k\,t$. Dica: o binômio de Newton dá $(1+r)^t\ge1+rt+\frac{t(t-1)}{2}r^2$, para $t$ inteiro, $t\ge2$.</p>
+      </aside>
+      <details>
+        <summary>Solução</summary>
+        <div class="body">
+          <p>Todos os termos do binômio são não negativos, então podemos descartar os de ordem maior que dois e a desigualdade acima vale. Logo</p>
+          $$P_t-A_t\ \ge\ P_0\Big(1+rt+\tfrac{t(t-1)}{2}r^2\Big)-A_0-kt=\tfrac{P_0r^2}{2}\,t^2+\Big(P_0r-\tfrac{P_0r^2}{2}-k\Big)t+(P_0-A_0).$$
+          <p>O lado direito é um polinômio do segundo grau em $t$ com coeficiente de $t^2$ positivo, $P_0r^2/2>0$. Todo polinômio assim tende a $+\infty$, então existe $t$ a partir do qual ele é positivo, e portanto $P_t>A_t$. A comparação mostra também por que $r=0$ é diferente: sem o termo quadrático, a "geométrica" é constante e uma aritmética com $k>0$ a deixa para trás.</p>
+        </div>
+      </details>
+
+      <aside class="box exercicio">
+        <p class="tag">2. Natalidade, mortalidade e tempo de dobra</p>
+        <p>Uma população de $10\,000$ indivíduos tem natalidade de $3{,}5\%$ e mortalidade de $1{,}2\%$ ao ano. (a) Qual é $r$? (b) Qual será a população daqui a 10 anos? (c) Em quanto tempo ela dobra?</p>
+      </aside>
+      <details>
+        <summary>Solução</summary>
+        <div class="body">
+          <p>(a) $r=0{,}035-0{,}012=0{,}023$. (b) $P_{10}=10\,000\cdot1{,}023^{10}\approx12\,553$. (c) $t_{\text{dobra}}=\ln2/\ln1{,}023\approx30{,}5$ anos, qualquer que seja a população inicial.</p>
+        </div>
+      </details>
+
+      <aside class="box exercicio">
+        <p class="tag">3. Conferindo o ano da falta de comida</p>
+        <p>Com os valores do texto, confirme à mão (com a calculadora) que 2097 é o primeiro ano em que $P_t&gt;A_t$, calculando $P_t$ e $A_t$ para $t=76$ e $t=77$.</p>
+      </aside>
+      <details>
+        <summary>Solução</summary>
+        <div class="body">
+          <p>Para $t=76$ (ano 2096): $P_{76}=1000\cdot1{,}03^{76}\approx9454$ e $A_{76}=2000+100\cdot76=9600$, então ainda sobra comida. Para $t=77$ (ano 2097): $P_{77}\approx9738$ e $A_{77}=9700$, e a população passa dos alimentos. Como a diferença $P_t-A_t$ só cresce a partir daí, 2097 é o primeiro ano de falta. (A planilha mostra a mesma virada na coluna de excesso, que muda de sinal.)</p>
+        </div>
+      </details>
+
+      <aside class="box exercicio">
+        <p class="tag">4. A regra dos 70</p>
+        <p>Na prática, o tempo de dobra costuma ser estimado por $70/(100\,r)$, isto é, $70$ dividido pela taxa em porcentagem. (a) Explique de onde vem usando $\ln(1+r)\approx r$ para $r$ pequeno. (b) Compare com o valor exato para $r=3\%$ e para $r=10\%$.</p>
+      </aside>
+      <details>
+        <summary>Solução</summary>
+        <div class="body">
+          <p>(a) Para $r$ pequeno, $\ln(1+r)\approx r$, então $t_{\text{dobra}}=\ln2/\ln(1+r)\approx\ln2/r\approx0{,}693/r=69{,}3/(100\,r)$. Usa-se 70 por ser mais fácil de dividir. (b) Para $r=3\%$: regra, $70/3\approx23{,}3$; exato, $23{,}4$. Para $r=10\%$: regra, $7{,}0$; exato, $\ln2/\ln1{,}1\approx7{,}3$. A aproximação piora quando $r$ cresce, porque $\ln(1+r)$ se afasta de $r$.</p>
+        </div>
+      </details>
+
+      <aside class="box exercicio">
+        <p class="tag">5. Atingir meta na mão</p>
+        <p>Resolva a equação $P_0(1+r)^{100}=A_0+100\,k$ com os valores do texto: (a) encontre $r$ mantendo $k=100$; (b) encontre $k$ mantendo $r=3\%$. Confira com a bisseção ou com o Atingir Meta. Qual caminho exige o menor esforço relativo?</p>
+      </aside>
+      <details>
+        <summary>Solução</summary>
+        <div class="body">
+          <p>(a) $1000(1+r)^{100}=12\,000\Rightarrow(1+r)^{100}=12\Rightarrow r=12^{1/100}-1\approx0{,}02516$, isto é, $2{,}52\%$, uma queda relativa de $16\%$ em $r$. (b) $1000\cdot1{,}03^{100}\approx19\,219=2000+100k\Rightarrow k\approx172{,}2$, um aumento relativo de $72\%$ em $k$. Reduzir ligeiramente a taxa de crescimento é muito mais "barato", em termos relativos, do que quase dobrar o incremento da produção de alimentos. (A comparação depende de como medimos o esforço: aumentar a produção em $72\%$ e reduzir a natalidade em $16\%$ são tarefas de natureza muito diferente.)</p>
+        </div>
+      </details>
+
+      <aside class="box exercicio">
+        <p class="tag">6. Para pensar: tirando a hipótese (4)</p>
+        <p>A hipótese (4) diz que a falta de comida não afeta a população. Proponha uma recorrência em que ela afete, por exemplo, em que o crescimento diminua quando $P_t&gt;A_t$. Implemente-a na planilha e descreva o que muda no gráfico.</p>
+      </aside>
+      <details>
+        <summary>Orientação</summary>
+        <div class="body">
+          <p>Há muitas respostas, e esta é a ideia do exercício. Um começo: $P_{t+1}=P_t+rP_t-c\,\max(0,\,P_t-A_t)$, em que $c$ mede quanta gente morre (ou deixa de nascer) por unidade de déficit. Na planilha, a função <code>MÁXIMO(0;C3-B3)</code> faz o papel do $\max$ (se você estiver usando o Excel). O que você deve observar: a população deixa de disparar e passa a ser <em>freada</em> pela comida. Isso é o embrião do modelo logístico, que vem mais adiante no livro.</p>
+        </div>
+      </details>
+
+
+      <nav class="nextprev" aria-label="Navegação">
+        <div>
+          <h4>Ajuda ler antes</h4>
+          <ul>
+            <li><a href="regressao-linear.html">Regressão linear: a melhor reta</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Para onde ir depois</h4>
+          <ul>
+            <li class="soon">Regressão exponencial (em breve)</li>
+            <li class="soon">Modelo logístico (em breve)</li>
+          </ul>
+        </div>
+      </nav>
+    </main>
+  </div>
+  <script src="../assets/malthus-core.js"></script>
+  <script src="../assets/malthus-demo.js"></script>
+  <script>
+    MalthusDemo.montar("ml");
+  </script>
+  <script src="../assets/sheet-core.js"></script>
+  <script src="../assets/sheet-ui.js"></script>
+  <script>
+    SheetUI.montar("plan-mal", {"titulo": "Malthus na planilha", "colunas": 8, "linhas": 102, "dados": {"A1": "ano", "B1": "população", "C1": "alimentos", "D1": "excesso", "E1": "por pessoa", "G1": "parâmetros", "G2": "r", "G3": "k", "G4": "P0", "G5": "A0", "H2": 0.03, "H3": 100.0, "H4": 1000.0, "H5": 2000.0, "G8": "excesso final", "G9": "por pessoa final", "A2": 2020, "A3": 2021, "A4": 2022, "A5": 2023, "A6": 2024, "A7": 2025, "A8": 2026, "A9": 2027, "A10": 2028, "A11": 2029, "A12": 2030, "A13": 2031, "A14": 2032, "A15": 2033, "A16": 2034, "A17": 2035, "A18": 2036, "A19": 2037, "A20": 2038, "A21": 2039, "A22": 2040, "A23": 2041, "A24": 2042, "A25": 2043, "A26": 2044, "A27": 2045, "A28": 2046, "A29": 2047, "A30": 2048, "A31": 2049, "A32": 2050, "A33": 2051, "A34": 2052, "A35": 2053, "A36": 2054, "A37": 2055, "A38": 2056, "A39": 2057, "A40": 2058, "A41": 2059, "A42": 2060, "A43": 2061, "A44": 2062, "A45": 2063, "A46": 2064, "A47": 2065, "A48": 2066, "A49": 2067, "A50": 2068, "A51": 2069, "A52": 2070, "A53": 2071, "A54": 2072, "A55": 2073, "A56": 2074, "A57": 2075, "A58": 2076, "A59": 2077, "A60": 2078, "A61": 2079, "A62": 2080, "A63": 2081, "A64": 2082, "A65": 2083, "A66": 2084, "A67": 2085, "A68": 2086, "A69": 2087, "A70": 2088, "A71": 2089, "A72": 2090, "A73": 2091, "A74": 2092, "A75": 2093, "A76": 2094, "A77": 2095, "A78": 2096, "A79": 2097, "A80": 2098, "A81": 2099, "A82": 2100, "A83": 2101, "A84": 2102, "A85": 2103, "A86": 2104, "A87": 2105, "A88": 2106, "A89": 2107, "A90": 2108, "A91": 2109, "A92": 2110, "A93": 2111, "A94": 2112, "A95": 2113, "A96": 2114, "A97": 2115, "A98": 2116, "A99": 2117, "A100": 2118, "A101": 2119, "A102": 2120}, "solucao": {"B2": "=H4", "C2": "=H5", "D2": "=C2-B2", "E2": "=C2/B2", "D3": "=C3-B3", "E3": "=C3/B3", "B3": "=B2+$H$2*B2", "C3": "=C2+$H$3", "D4": "=C4-B4", "E4": "=C4/B4", "B4": "=B3+$H$2*B3", "C4": "=C3+$H$3", "D5": "=C5-B5", "E5": "=C5/B5", "B5": "=B4+$H$2*B4", "C5": "=C4+$H$3", "D6": "=C6-B6", "E6": "=C6/B6", "B6": "=B5+$H$2*B5", "C6": "=C5+$H$3", "D7": "=C7-B7", "E7": "=C7/B7", "B7": "=B6+$H$2*B6", "C7": "=C6+$H$3", "D8": "=C8-B8", "E8": "=C8/B8", "B8": "=B7+$H$2*B7", "C8": "=C7+$H$3", "D9": "=C9-B9", "E9": "=C9/B9", "B9": "=B8+$H$2*B8", "C9": "=C8+$H$3", "D10": "=C10-B10", "E10": "=C10/B10", "B10": "=B9+$H$2*B9", "C10": "=C9+$H$3", "D11": "=C11-B11", "E11": "=C11/B11", "B11": "=B10+$H$2*B10", "C11": "=C10+$H$3", "D12": "=C12-B12", "E12": "=C12/B12", "B12": "=B11+$H$2*B11", "C12": "=C11+$H$3", "D13": "=C13-B13", "E13": "=C13/B13", "B13": "=B12+$H$2*B12", "C13": "=C12+$H$3", "D14": "=C14-B14", "E14": "=C14/B14", "B14": "=B13+$H$2*B13", "C14": "=C13+$H$3", "D15": "=C15-B15", "E15": "=C15/B15", "B15": "=B14+$H$2*B14", "C15": "=C14+$H$3", "D16": "=C16-B16", "E16": "=C16/B16", "B16": "=B15+$H$2*B15", "C16": "=C15+$H$3", "D17": "=C17-B17", "E17": "=C17/B17", "B17": "=B16+$H$2*B16", "C17": "=C16+$H$3", "D18": "=C18-B18", "E18": "=C18/B18", "B18": "=B17+$H$2*B17", "C18": "=C17+$H$3", "D19": "=C19-B19", "E19": "=C19/B19", "B19": "=B18+$H$2*B18", "C19": "=C18+$H$3", "D20": "=C20-B20", "E20": "=C20/B20", "B20": "=B19+$H$2*B19", "C20": "=C19+$H$3", "D21": "=C21-B21", "E21": "=C21/B21", "B21": "=B20+$H$2*B20", "C21": "=C20+$H$3", "D22": "=C22-B22", "E22": "=C22/B22", "B22": "=B21+$H$2*B21", "C22": "=C21+$H$3", "D23": "=C23-B23", "E23": "=C23/B23", "B23": "=B22+$H$2*B22", "C23": "=C22+$H$3", "D24": "=C24-B24", "E24": "=C24/B24", "B24": "=B23+$H$2*B23", "C24": "=C23+$H$3", "D25": "=C25-B25", "E25": "=C25/B25", "B25": "=B24+$H$2*B24", "C25": "=C24+$H$3", "D26": "=C26-B26", "E26": "=C26/B26", "B26": "=B25+$H$2*B25", "C26": "=C25+$H$3", "D27": "=C27-B27", "E27": "=C27/B27", "B27": "=B26+$H$2*B26", "C27": "=C26+$H$3", "D28": "=C28-B28", "E28": "=C28/B28", "B28": "=B27+$H$2*B27", "C28": "=C27+$H$3", "D29": "=C29-B29", "E29": "=C29/B29", "B29": "=B28+$H$2*B28", "C29": "=C28+$H$3", "D30": "=C30-B30", "E30": "=C30/B30", "B30": "=B29+$H$2*B29", "C30": "=C29+$H$3", "D31": "=C31-B31", "E31": "=C31/B31", "B31": "=B30+$H$2*B30", "C31": "=C30+$H$3", "D32": "=C32-B32", "E32": "=C32/B32", "B32": "=B31+$H$2*B31", "C32": "=C31+$H$3", "D33": "=C33-B33", "E33": "=C33/B33", "B33": "=B32+$H$2*B32", "C33": "=C32+$H$3", "D34": "=C34-B34", "E34": "=C34/B34", "B34": "=B33+$H$2*B33", "C34": "=C33+$H$3", "D35": "=C35-B35", "E35": "=C35/B35", "B35": "=B34+$H$2*B34", "C35": "=C34+$H$3", "D36": "=C36-B36", "E36": "=C36/B36", "B36": "=B35+$H$2*B35", "C36": "=C35+$H$3", "D37": "=C37-B37", "E37": "=C37/B37", "B37": "=B36+$H$2*B36", "C37": "=C36+$H$3", "D38": "=C38-B38", "E38": "=C38/B38", "B38": "=B37+$H$2*B37", "C38": "=C37+$H$3", "D39": "=C39-B39", "E39": "=C39/B39", "B39": "=B38+$H$2*B38", "C39": "=C38+$H$3", "D40": "=C40-B40", "E40": "=C40/B40", "B40": "=B39+$H$2*B39", "C40": "=C39+$H$3", "D41": "=C41-B41", "E41": "=C41/B41", "B41": "=B40+$H$2*B40", "C41": "=C40+$H$3", "D42": "=C42-B42", "E42": "=C42/B42", "B42": "=B41+$H$2*B41", "C42": "=C41+$H$3", "D43": "=C43-B43", "E43": "=C43/B43", "B43": "=B42+$H$2*B42", "C43": "=C42+$H$3", "D44": "=C44-B44", "E44": "=C44/B44", "B44": "=B43+$H$2*B43", "C44": "=C43+$H$3", "D45": "=C45-B45", "E45": "=C45/B45", "B45": "=B44+$H$2*B44", "C45": "=C44+$H$3", "D46": "=C46-B46", "E46": "=C46/B46", "B46": "=B45+$H$2*B45", "C46": "=C45+$H$3", "D47": "=C47-B47", "E47": "=C47/B47", "B47": "=B46+$H$2*B46", "C47": "=C46+$H$3", "D48": "=C48-B48", "E48": "=C48/B48", "B48": "=B47+$H$2*B47", "C48": "=C47+$H$3", "D49": "=C49-B49", "E49": "=C49/B49", "B49": "=B48+$H$2*B48", "C49": "=C48+$H$3", "D50": "=C50-B50", "E50": "=C50/B50", "B50": "=B49+$H$2*B49", "C50": "=C49+$H$3", "D51": "=C51-B51", "E51": "=C51/B51", "B51": "=B50+$H$2*B50", "C51": "=C50+$H$3", "D52": "=C52-B52", "E52": "=C52/B52", "B52": "=B51+$H$2*B51", "C52": "=C51+$H$3", "D53": "=C53-B53", "E53": "=C53/B53", "B53": "=B52+$H$2*B52", "C53": "=C52+$H$3", "D54": "=C54-B54", "E54": "=C54/B54", "B54": "=B53+$H$2*B53", "C54": "=C53+$H$3", "D55": "=C55-B55", "E55": "=C55/B55", "B55": "=B54+$H$2*B54", "C55": "=C54+$H$3", "D56": "=C56-B56", "E56": "=C56/B56", "B56": "=B55+$H$2*B55", "C56": "=C55+$H$3", "D57": "=C57-B57", "E57": "=C57/B57", "B57": "=B56+$H$2*B56", "C57": "=C56+$H$3", "D58": "=C58-B58", "E58": "=C58/B58", "B58": "=B57+$H$2*B57", "C58": "=C57+$H$3", "D59": "=C59-B59", "E59": "=C59/B59", "B59": "=B58+$H$2*B58", "C59": "=C58+$H$3", "D60": "=C60-B60", "E60": "=C60/B60", "B60": "=B59+$H$2*B59", "C60": "=C59+$H$3", "D61": "=C61-B61", "E61": "=C61/B61", "B61": "=B60+$H$2*B60", "C61": "=C60+$H$3", "D62": "=C62-B62", "E62": "=C62/B62", "B62": "=B61+$H$2*B61", "C62": "=C61+$H$3", "D63": "=C63-B63", "E63": "=C63/B63", "B63": "=B62+$H$2*B62", "C63": "=C62+$H$3", "D64": "=C64-B64", "E64": "=C64/B64", "B64": "=B63+$H$2*B63", "C64": "=C63+$H$3", "D65": "=C65-B65", "E65": "=C65/B65", "B65": "=B64+$H$2*B64", "C65": "=C64+$H$3", "D66": "=C66-B66", "E66": "=C66/B66", "B66": "=B65+$H$2*B65", "C66": "=C65+$H$3", "D67": "=C67-B67", "E67": "=C67/B67", "B67": "=B66+$H$2*B66", "C67": "=C66+$H$3", "D68": "=C68-B68", "E68": "=C68/B68", "B68": "=B67+$H$2*B67", "C68": "=C67+$H$3", "D69": "=C69-B69", "E69": "=C69/B69", "B69": "=B68+$H$2*B68", "C69": "=C68+$H$3", "D70": "=C70-B70", "E70": "=C70/B70", "B70": "=B69+$H$2*B69", "C70": "=C69+$H$3", "D71": "=C71-B71", "E71": "=C71/B71", "B71": "=B70+$H$2*B70", "C71": "=C70+$H$3", "D72": "=C72-B72", "E72": "=C72/B72", "B72": "=B71+$H$2*B71", "C72": "=C71+$H$3", "D73": "=C73-B73", "E73": "=C73/B73", "B73": "=B72+$H$2*B72", "C73": "=C72+$H$3", "D74": "=C74-B74", "E74": "=C74/B74", "B74": "=B73+$H$2*B73", "C74": "=C73+$H$3", "D75": "=C75-B75", "E75": "=C75/B75", "B75": "=B74+$H$2*B74", "C75": "=C74+$H$3", "D76": "=C76-B76", "E76": "=C76/B76", "B76": "=B75+$H$2*B75", "C76": "=C75+$H$3", "D77": "=C77-B77", "E77": "=C77/B77", "B77": "=B76+$H$2*B76", "C77": "=C76+$H$3", "D78": "=C78-B78", "E78": "=C78/B78", "B78": "=B77+$H$2*B77", "C78": "=C77+$H$3", "D79": "=C79-B79", "E79": "=C79/B79", "B79": "=B78+$H$2*B78", "C79": "=C78+$H$3", "D80": "=C80-B80", "E80": "=C80/B80", "B80": "=B79+$H$2*B79", "C80": "=C79+$H$3", "D81": "=C81-B81", "E81": "=C81/B81", "B81": "=B80+$H$2*B80", "C81": "=C80+$H$3", "D82": "=C82-B82", "E82": "=C82/B82", "B82": "=B81+$H$2*B81", "C82": "=C81+$H$3", "D83": "=C83-B83", "E83": "=C83/B83", "B83": "=B82+$H$2*B82", "C83": "=C82+$H$3", "D84": "=C84-B84", "E84": "=C84/B84", "B84": "=B83+$H$2*B83", "C84": "=C83+$H$3", "D85": "=C85-B85", "E85": "=C85/B85", "B85": "=B84+$H$2*B84", "C85": "=C84+$H$3", "D86": "=C86-B86", "E86": "=C86/B86", "B86": "=B85+$H$2*B85", "C86": "=C85+$H$3", "D87": "=C87-B87", "E87": "=C87/B87", "B87": "=B86+$H$2*B86", "C87": "=C86+$H$3", "D88": "=C88-B88", "E88": "=C88/B88", "B88": "=B87+$H$2*B87", "C88": "=C87+$H$3", "D89": "=C89-B89", "E89": "=C89/B89", "B89": "=B88+$H$2*B88", "C89": "=C88+$H$3", "D90": "=C90-B90", "E90": "=C90/B90", "B90": "=B89+$H$2*B89", "C90": "=C89+$H$3", "D91": "=C91-B91", "E91": "=C91/B91", "B91": "=B90+$H$2*B90", "C91": "=C90+$H$3", "D92": "=C92-B92", "E92": "=C92/B92", "B92": "=B91+$H$2*B91", "C92": "=C91+$H$3", "D93": "=C93-B93", "E93": "=C93/B93", "B93": "=B92+$H$2*B92", "C93": "=C92+$H$3", "D94": "=C94-B94", "E94": "=C94/B94", "B94": "=B93+$H$2*B93", "C94": "=C93+$H$3", "D95": "=C95-B95", "E95": "=C95/B95", "B95": "=B94+$H$2*B94", "C95": "=C94+$H$3", "D96": "=C96-B96", "E96": "=C96/B96", "B96": "=B95+$H$2*B95", "C96": "=C95+$H$3", "D97": "=C97-B97", "E97": "=C97/B97", "B97": "=B96+$H$2*B96", "C97": "=C96+$H$3", "D98": "=C98-B98", "E98": "=C98/B98", "B98": "=B97+$H$2*B97", "C98": "=C97+$H$3", "D99": "=C99-B99", "E99": "=C99/B99", "B99": "=B98+$H$2*B98", "C99": "=C98+$H$3", "D100": "=C100-B100", "E100": "=C100/B100", "B100": "=B99+$H$2*B99", "C100": "=C99+$H$3", "D101": "=C101-B101", "E101": "=C101/B101", "B101": "=B100+$H$2*B100", "C101": "=C100+$H$3", "D102": "=C102-B102", "E102": "=C102/B102", "B102": "=B101+$H$2*B101", "C102": "=C101+$H$3", "H8": "=D102", "H9": "=E102"}, "lacunas": ["B2", "C2", "D2", "E2", "D3", "E3", "B3", "C3", "D4", "E4", "B4", "C4", "D5", "E5", "B5", "C5", "D6", "E6", "B6", "C6", "D7", "E7", "B7", "C7", "D8", "E8", "B8", "C8", "D9", "E9", "B9", "C9", "D10", "E10", "B10", "C10", "D11", "E11", "B11", "C11", "D12", "E12", "B12", "C12", "D13", "E13", "B13", "C13", "D14", "E14", "B14", "C14", "D15", "E15", "B15", "C15", "D16", "E16", "B16", "C16", "D17", "E17", "B17", "C17", "D18", "E18", "B18", "C18", "D19", "E19", "B19", "C19", "D20", "E20", "B20", "C20", "D21", "E21", "B21", "C21", "D22", "E22", "B22", "C22", "D23", "E23", "B23", "C23", "D24", "E24", "B24", "C24", "D25", "E25", "B25", "C25", "D26", "E26", "B26", "C26", "D27", "E27", "B27", "C27", "D28", "E28", "B28", "C28", "D29", "E29", "B29", "C29", "D30", "E30", "B30", "C30", "D31", "E31", "B31", "C31", "D32", "E32", "B32", "C32", "D33", "E33", "B33", "C33", "D34", "E34", "B34", "C34", "D35", "E35", "B35", "C35", "D36", "E36", "B36", "C36", "D37", "E37", "B37", "C37", "D38", "E38", "B38", "C38", "D39", "E39", "B39", "C39", "D40", "E40", "B40", "C40", "D41", "E41", "B41", "C41", "D42", "E42", "B42", "C42", "D43", "E43", "B43", "C43", "D44", "E44", "B44", "C44", "D45", "E45", "B45", "C45", "D46", "E46", "B46", "C46", "D47", "E47", "B47", "C47", "D48", "E48", "B48", "C48", "D49", "E49", "B49", "C49", "D50", "E50", "B50", "C50", "D51", "E51", "B51", "C51", "D52", "E52", "B52", "C52", "D53", "E53", "B53", "C53", "D54", "E54", "B54", "C54", "D55", "E55", "B55", "C55", "D56", "E56", "B56", "C56", "D57", "E57", "B57", "C57", "D58", "E58", "B58", "C58", "D59", "E59", "B59", "C59", "D60", "E60", "B60", "C60", "D61", "E61", "B61", "C61", "D62", "E62", "B62", "C62", "D63", "E63", "B63", "C63", "D64", "E64", "B64", "C64", "D65", "E65", "B65", "C65", "D66", "E66", "B66", "C66", "D67", "E67", "B67", "C67", "D68", "E68", "B68", "C68", "D69", "E69", "B69", "C69", "D70", "E70", "B70", "C70", "D71", "E71", "B71", "C71", "D72", "E72", "B72", "C72", "D73", "E73", "B73", "C73", "D74", "E74", "B74", "C74", "D75", "E75", "B75", "C75", "D76", "E76", "B76", "C76", "D77", "E77", "B77", "C77", "D78", "E78", "B78", "C78", "D79", "E79", "B79", "C79", "D80", "E80", "B80", "C80", "D81", "E81", "B81", "C81", "D82", "E82", "B82", "C82", "D83", "E83", "B83", "C83", "D84", "E84", "B84", "C84", "D85", "E85", "B85", "C85", "D86", "E86", "B86", "C86", "D87", "E87", "B87", "C87", "D88", "E88", "B88", "C88", "D89", "E89", "B89", "C89", "D90", "E90", "B90", "C90", "D91", "E91", "B91", "C91", "D92", "E92", "B92", "C92", "D93", "E93", "B93", "C93", "D94", "E94", "B94", "C94", "D95", "E95", "B95", "C95", "D96", "E96", "B96", "C96", "D97", "E97", "B97", "C97", "D98", "E98", "B98", "C98", "D99", "E99", "B99", "C99", "D100", "E100", "B100", "C100", "D101", "E101", "B101", "C101", "D102", "E102", "B102", "C102", "H8", "H9"], "copiar": true, "rotulos": ["A1", "B1", "C1", "D1", "E1", "G1", "G2", "G3", "G4", "G5", "G8", "G9"], "alvos": {"H8": -7218.6319808562985, "H9": 0.6243940782025076, "B102": 19218.6319808563, "C102": 12000.0}});
+  </script>
+  <script src="../assets/pyrunner.js"></script>
+</body>
+</html>

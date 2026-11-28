@@ -245,6 +245,16 @@
     throw "#VALOR!";
   };
 
+  /* copiar uma fórmula para outra célula, como o Excel: referências relativas andam, as com $ ficam */
+  function deslocar(formula, dLin, dCol) {
+    return String(formula).replace(/(?<![A-Za-zÀ-ÿ0-9_.$])(\$?)([A-Za-z]{1,3})(\$?)(\d{1,4})(?![A-Za-zÀ-ÿ0-9_.(])/g, function (m, d1, c, d2, l) {
+      var col = d1 ? colNum(c.toUpperCase()) : colNum(c.toUpperCase()) + dCol;
+      var lin = d2 ? parseInt(l, 10) : parseInt(l, 10) + dLin;
+      if (col < 1 || lin < 1) return "#REF!";
+      return d1 + colNome(col) + d2 + lin;
+    });
+  }
+
   /* texto para mostrar: vírgula decimal, até 6 algarismos significativos */
   function formatar(v) {
     if (typeof v === "number") {
@@ -256,5 +266,5 @@
     return String(v);
   }
 
-  return { Planilha: Planilha, formatar: formatar, lerEndereco: lerEndereco, endereco: endereco, colNome: colNome, lerNumero: lerNumero };
+  return { Planilha: Planilha, deslocar: deslocar, formatar: formatar, lerEndereco: lerEndereco, endereco: endereco, colNome: colNome, lerNumero: lerNumero };
 });

@@ -53,5 +53,16 @@ check("regressão: 82 anos em ≈ 2026,2", abs(g(r"82 anos em ([0-9.]+)") - 2026
 s, _ = rodar("regressao_lacunas.py")
 check("regressao_lacunas roda com o código incompleto", True)
 
+# Malthus: solução e versão com lacunas
+s, _ = rodar("malthus_solucao.py")
+check("malthus: recorrência = fórmula explícita", "recorrência = fórmula explícita? True" in s)
+check("malthus: primeiro ano de falta = 2097", "falta de comida: 2097" in s)
+check("malthus: tempo de dobra ≈ 23,45", abs(float(re.search(r"dobra a cada ([0-9.]+) anos", s).group(1)) - 23.45) < 0.01)
+check("malthus: atingir meta dá r ≈ 2,516%", abs(float(re.search(r"r = ([0-9.]+)%", s).group(1)) - 2.516) < 0.001)
+check("malthus: atingir meta dá k ≈ 172,2", abs(float(re.search(r"k = ([0-9.]+)  \(era", s).group(1)) - 172.2) < 0.05)
+check("malthus: conferência do atingir meta", "True e True" in s)
+s, _ = rodar("malthus_lacunas.py")
+check("malthus_lacunas roda com o código incompleto (e acusa o erro)", "fórmula explícita? False" in s)
+
 print("\nfalhas:", fails)
 sys.exit(1 if fails else 0)

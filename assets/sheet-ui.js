@@ -8,7 +8,7 @@
  *     alvos:    { H1: 0.470183, ... },                 // valores que "Conferir" compara (tolerância relativa 1e-4)
  *     lacunas:  ["C2", ...],                           // células destacadas como "para preencher"
  *     rotulos:  ["H1"],                                // células só de rótulo (cinza, sem destaque)
- *     largura:  { A: 5, B: 7, ... }                    // larguras em ch (opcional)
+ *     copiar:   true                                   // mostra "Copiar fórmula para baixo" (para as células com lacuna abaixo)
  *   });
  *
  * Cada célula é um <input>: em foco mostra o que foi digitado (a fórmula); fora de foco mostra o valor.
@@ -33,8 +33,10 @@
     raiz.className = (raiz.className ? raiz.className + " " : "") + "planilha";
     var barra = el("div", "bar");
     barra.appendChild(el("span", "title", cfg.titulo || "Planilha"));
-    var bConf = el("button", "", "Conferir"), bSol = el("button", "", "Ver solução"), bRes = el("button", "", "Restaurar");
-    [bConf, bSol, bRes].forEach(function (b) { b.type = "button"; barra.appendChild(b); });
+    var bCopia = el("button", "", "Copiar fórmula para baixo"), bConf = el("button", "", "Conferir"), bSol = el("button", "", "Ver solução"), bRes = el("button", "", "Restaurar");
+    bCopia.title = "Copia a fórmula da célula selecionada para as células destacadas logo abaixo, na mesma coluna (como arrastar a alça no Excel; atalho: Ctrl+D)";
+    if (!cfg.copiar) bCopia.style.display = "none";
+    [bCopia, bConf, bSol, bRes].forEach(function (b) { b.type = "button"; barra.appendChild(b); });
     if (!cfg.alvos) bConf.style.display = "none";
     if (!cfg.solucao) bSol.style.display = "none";
     raiz.appendChild(barra);
@@ -78,12 +80,17 @@
     }
     function ligar(inp, end) {
       var antes = "";
-      inp.addEventListener("focus", function () { inp.__editando = true; antes = plan.get(end); inp.value = antes; inp.className = ""; if (inp.select) inp.select(); });
+      inp.addEventListener("focus", function () { ultima = end; inp.__editando = true; antes = plan.get(end); inp.value = antes; inp.className = ""; if (inp.select) inp.select(); });
       inp.addEventListener("blur", function () {
         if (inp.__cancelou) { inp.__cancelou = false; } else if (inp.value !== antes) { plan.set(end, inp.value); msg.textContent = ""; limpaMarcas(); }
         inp.__editando = false; mostrar();
       });
       inp.addEventListener("keydown", function (ev) {
+        if ((ev.ctrlKey || ev.metaKey) && (ev.key === "d" || ev.key === "D")) {
+          ev.preventDefault();
+          if (inp.value !== antes) { plan.set(end, inp.value); antes = inp.value; }
+          copiaBaixo(); return;
+        }
         if (ev.key === "Enter" || ev.key === "ArrowDown") {
           ev.preventDefault();
           var p = SC.lerEndereco(end), prox = inputs[SC.colNome(p.col) + Math.min(M, p.lin + 1)];
@@ -95,6 +102,20 @@
         } else if (ev.key === "Escape") { inp.__cancelou = true; inp.value = antes; if (inp.blur) inp.blur(); }
       });
     }
+    var ultima = null;
+    function copiaBaixo() {
+      if (!ultima) { msg.textContent = "Clique antes na célula cuja fórmula você quer copiar."; msg.className = "msg falta"; return; }
+      var p = SC.lerEndereco(ultima), txt = plan.get(ultima), n = 0;
+      if (txt.charAt(0) !== "=") { msg.textContent = "A célula " + ultima + " não tem fórmula para copiar."; msg.className = "msg falta"; return; }
+      for (var lin = p.lin + 1; lin <= M; lin++) {
+        var alvo = SC.colNome(p.col) + lin;
+        if (!lacunas[alvo]) break;
+        plan.set(alvo, SC.deslocar(txt, lin - p.lin, 0)); n++;
+      }
+      limpaMarcas(); msg.className = "msg";
+      msg.textContent = n ? "Fórmula de " + ultima + " copiada para as " + n + " células abaixo." : "Não há células destacadas abaixo de " + ultima + ".";
+      mostrar();
+    }
     function limpaMarcas() {
       for (var e in tds) { var td = tds[e]; if (td && td.className) td.className = td.className.replace(/\s*(certo|errado)/g, ""); }
     }
@@ -103,6 +124,7 @@
       td.className = (td.className || "").replace(/\s*(certo|errado)/g, "") + (certo ? " certo" : " errado");
     }
 
+    bCopia.addEventListener("click", copiaBaixo);
     bConf.addEventListener("click", function () {
       limpaMarcas();
       var tot = 0, bons = 0, falta = [];

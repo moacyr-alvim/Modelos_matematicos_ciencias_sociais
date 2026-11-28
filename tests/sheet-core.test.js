@@ -1,5 +1,5 @@
 // Testes do motor de planilha.  Rodar: node tests/sheet-core.test.js
-const { Planilha, formatar, lerNumero } = require("../assets/sheet-core.js");
+const { Planilha, deslocar, formatar, lerNumero } = require("../assets/sheet-core.js");
 const R = require("../assets/reg-core.js");
 let falhas = 0;
 const ok = (n, c, i) => { console.log(c ? "ok  " : "FALHA", n, c ? "" : (i || "")); if (!c) falhas++; };
@@ -51,5 +51,12 @@ ok("erro se propaga", (() => { t.set("C1", "=B3+1"); return t.valor("C1") === "#
 ok("formatar usa vírgula", formatar(3.5) === "3,5" && formatar(870.7027) === "870,7027" && formatar(0) === "0");
 ok("sem acento e maiúscula/minúscula", (() => { const z = new Planilha({ A1: "4", A2: "=raiz(A1)", A3: "=Media(A1;A2)" }); return perto(z.valor("A2"), 2) && perto(z.valor("A3"), 3); })());
 ok("referência absoluta $A$1", (() => { const z = new Planilha({ A1: "4", A2: "=$A$1*2" }); return perto(z.valor("A2"), 8); })());
+// copiar fórmula (deslocar referências)
+ok("deslocar: B2+$H$2*B2 uma linha abaixo vira B3+$H$2*B3", deslocar("=B2+$H$2*B2", 1, 0) === "=B3+$H$2*B3", deslocar("=B2+$H$2*B2", 1, 0));
+ok("deslocar: C2+$H$3 dez linhas abaixo", deslocar("=C2+$H$3", 10, 0) === "=C12+$H$3");
+ok("deslocar: intervalo relativo e coluna", deslocar("=SOMA(A1:A3)", 0, 2) === "=SOMA(C1:C3)");
+ok("deslocar: $A1 fixa a coluna, A$1 fixa a linha", deslocar("=$A1+A$1", 2, 1) === "=$A3+B$1");
+ok("deslocar: não mexe em nomes de função com dígitos nem em números", deslocar("=LN(2)+EXP(B2)", 1, 0) === "=LN(2)+EXP(B3)");
+ok("deslocar: copiado para baixo calcula certo", (() => { const z = new Planilha({ A1: "1", B1: "=A1*2" }); for (let l = 2; l <= 4; l++) { z.set("A" + l, l); z.set("B" + l, deslocar(z.get("B1"), l - 1, 0)); } return perto(z.valor("B4"), 8); })());
 console.log("\nfalhas:", falhas);
 process.exit(falhas ? 1 : 0);

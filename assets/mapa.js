@@ -33,7 +33,7 @@
     { id: "prev", lane: "reg", col: 2, label: "Previsão e\nextrapolação", href: null, trails: ["ajuste"],
       desc: "Prever dentro e fora da faixa dos dados, e por que a segunda coisa é mais arriscada." },
 
-    { id: "malthus", lane: "cresc", col: 1, label: "Malthus e o modelo\nexponencial", href: null, trails: ["basico", "ajuste"],
+    { id: "malthus", lane: "cresc", col: 1, label: "Malthus e o modelo\nexponencial", href: "paginas/malthus.html", trails: ["basico", "ajuste"],
       desc: "Crescimento proporcional à população: a progressão geométrica e a equação de diferenças." },
     { id: "expreg", lane: "cresc", col: 2, label: "Regressão\nexponencial", href: null, trails: ["ajuste"],
       desc: "Ajustar a exponencial pela regressão linear nos logaritmos, e o que se perde ao fazer isso." },
