@@ -28,7 +28,7 @@
   var NODES = [
     { id: "reglin", lane: "reg", col: 0, label: "Regressão\nlinear", href: "paginas/regressao-linear.html", trails: ["basico", "ajuste"],
       desc: "Estimar y a partir de x: o erro, a soma dos erros ao quadrado, a média como melhor modelo de um parâmetro, a reta de mínimos quadrados e o R². Com demo e Python." },
-    { id: "corr", lane: "reg", col: 1, label: "Correlação não é\ncausalidade", href: null, trails: ["ajuste"],
+    { id: "corr", lane: "reg", col: 1, label: "Correlação não é\ncausalidade", href: "paginas/correlacao-causalidade.html", trails: ["ajuste"],
       desc: "R² alto sem causa (sorvete e afogamento) e R² baixo com relação forte (y = x²)." },
     { id: "prev", lane: "reg", col: 2, label: "Previsão e\nextrapolação", href: null, trails: ["ajuste"],
       desc: "Prever dentro e fora da faixa dos dados, e por que a segunda coisa é mais arriscada." },

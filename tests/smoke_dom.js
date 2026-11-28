@@ -136,6 +136,33 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     env.byId["ml-volta"].click(); await wait(20);
     check("malthus-demo: botão volta aos valores do texto", rd().includes("2097"), rd().slice(0, 100));
   }
+  /* ---- Correlação ---- */
+  {
+    const ids = ["demo-cf", "cf-alfa", "cf-alfav", "cf-beta", "cf-betav", "cf-gama", "cf-gamav", "cf-ruido", "cf-ruidov", "cf-cor", "cf-retas", "cf-novo", "cf-volta", "cf-dispersao", "cf-ano", "cf-readout",
+      "demo-cw", "cw-novo", "cw-mil", "cw-dif", "cw-serie", "cw-disp", "cw-readout"];
+    const env = makeEnv(ids, []);
+    const ini = { "cf-alfa": "2", "cf-beta": "0.3", "cf-gama": "0", "cf-ruido": "1" }; for (const k in ini) env.byId[k].value = ini[k];
+    env.byId["cf-cor"].checked = true; env.byId["cf-retas"].checked = true;
+    run(env, "corr-core.js"); env.sandbox.window.CorrCore = vm.runInContext("CorrCore", env.sandbox);
+    let err = null;
+    try { run(env, "corr-demo.js"); vm.runInContext('window.CorrDemo.montarFator("cf"); window.CorrDemo.montarCaminhadas("cw");', env.sandbox); await wait(30); } catch (e) { err = e; }
+    check("corr-demo: monta as duas demos sem erro", !err, err && err.stack.split("\n")[0]);
+    const rd = (id) => env.byId[id].innerHTML.replace(/<[^>]+>/g, "");
+    check("corr-demo fator: leitura mostra correlação 0,76 e parcial 0,03", rd("cf-readout").includes("0,76") && rd("cf-readout").includes("0,03"), rd("cf-readout").slice(0, 200));
+    env.byId["cf-gama"].value = "0.2"; env.byId["cf-gama"].fire("input"); await wait(20);
+    check("corr-demo fator: com efeito direto a parcial vai a 0,58", rd("cf-readout").includes("0,58"), rd("cf-readout").slice(0, 200));
+    env.byId["cf-volta"].click(); await wait(20);
+    check("corr-demo fator: botão volta aos valores iniciais", rd("cf-readout").includes("0,76"));
+    env.byId["cf-novo"].click(); await wait(20);
+    check("corr-demo fator: outros 365 dias redesenha sem NaN", !rd("cf-readout").includes("NaN"));
+    check("corr-demo caminhadas: leitura inicial", rd("cw-readout").includes("R²") && !rd("cw-readout").includes("NaN"), rd("cw-readout"));
+    env.byId["cw-mil"].click(); await wait(40);
+    check("corr-demo caminhadas: 1000 pares mostra as frações", rd("cw-readout").includes("1000 pares") && rd("cw-readout").includes("%"), rd("cw-readout").slice(0, 250));
+    env.byId["cw-dif"].checked = true; env.byId["cw-dif"].fire("change"); await wait(20);
+    check("corr-demo caminhadas: modo variações desenha", rd("cw-readout").includes("variações"));
+    env.byId["cw-novo"].click(); await wait(20);
+    check("corr-demo caminhadas: novo par redesenha", !rd("cw-readout").includes("NaN"));
+  }
   /* ---- mapa ---- */
   {
     const env = makeEnv(["mapa", "chips", "info", "trail-list"], []);

@@ -259,6 +259,6 @@ page(
     meta="Ajuda ler antes: nada além de somatórios e da parábola do ensino médio. Leva a: <em>Correlação não é causalidade</em>, <em>Malthus e o modelo exponencial</em> e <em>Lei de potência</em>, todas em breve. Leitura de uns 40 minutos.",
     body=CORPO,
     prev=[],
-    nxt=[("Correlação não é causalidade", None), ("Malthus e o modelo exponencial", "malthus.html"), ("Lei de potência (Pareto)", None)],
+    nxt=[("Correlação não é causalidade", "correlacao-causalidade.html"), ("Malthus e o modelo exponencial", "malthus.html"), ("Lei de potência (Pareto)", None)],
     scripts=SCRIPTS,
 )

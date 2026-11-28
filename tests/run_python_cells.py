@@ -64,5 +64,15 @@ check("malthus: conferência do atingir meta", "True e True" in s)
 s, _ = rodar("malthus_lacunas.py")
 check("malthus_lacunas roda com o código incompleto (e acusa o erro)", "fórmula explícita? False" in s)
 
+# Correlação: regressão espúria
+s, _ = rodar("correlacao_solucao.py")
+mn = re.search(r"nos níveis:\s+R² médio = ([0-9.]+)\s+R² > 0,25 em (\d+)% dos pares\s+R² > 0,5 em (\d+)%", s)
+mv = re.search(r"nas variações:\s+R² médio = ([0-9.]+)\s+R² > 0,25 em (\d+)%", s)
+check("correlação: R² médio dos níveis ≈ 0,24", abs(float(mn.group(1)) - 0.24) < 0.03, mn.group(0))
+check("correlação: R² > 0,5 em cerca de 1/6 dos pares (níveis)", 12 <= int(mn.group(3)) <= 21)
+check("correlação: nas variações o R² médio é ≈ 0,02", float(mv.group(1)) < 0.04)
+s, _ = rodar("correlacao_lacunas.py")
+check("correlacao_lacunas roda com o código incompleto", "R² médio = 0.000" in s)
+
 print("\nfalhas:", fails)
 sys.exit(1 if fails else 0)

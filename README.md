@@ -36,6 +36,8 @@ número par de cifrões por página.
 
 ```
 node tests/sheet-core.test.js      # motor de fórmulas da planilha
+node tests/malthus-core.test.js    # contas de Malthus
+node tests/corr-core.test.js       # fator comum e caminhadas aleatórias
 node tests/reg-core.test.js        # contas da regressão (conferidas contra as páginas do texto)
 python3 tests/run_python_cells.py  # todas as células de py/ rodam e dão os números esperados
 node tests/smoke_dom.js            # demos, mapa e executor de Python num DOM simulado
@@ -49,4 +51,4 @@ Settings → Pages → Source: **GitHub Actions**. Cada push em `main` roda os t
 
 ## Estado
 
-Páginas prontas: **Regressão linear** e **Malthus e o modelo exponencial**. As demais caixas do mapa (tracejadas) ainda serão escritas.
+Páginas prontas: **Regressão linear**, **Malthus e o modelo exponencial** e **Correlação não é causalidade**. As demais caixas do mapa (tracejadas) ainda serão escritas.
